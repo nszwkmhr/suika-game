@@ -689,6 +689,10 @@ function doMerge(a, c){
 function addScore(pts, x, y){
   score += pts;
   scoreEl.textContent = score;
+  if (score > best){
+    best = score; bestEl.textContent = best;
+    try { localStorage.setItem("kudamonoBest", String(best)); } catch (e) {}
+  }
   floaters.push({ x: x, y: y, text: "+" + pts, t: 0 });
 }
 function burst(x, y, fruit, count, speed){
