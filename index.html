@@ -4,11 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="icon-192.png" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#a8dcf5" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="くだもの合体" />
+<link rel="apple-touch-icon" href="icon-192.png" />
 <title>くだもの合体ゲーム</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
 <style>
   :root{
     color-scheme: light dark;
@@ -298,6 +301,7 @@ var bodies = [];
 var particles = [];
 var floaters = [];
 var score = 0, best = 0;
+try { best = parseInt(localStorage.getItem("kudamonoBest") || "0", 10) || 0; } catch (e) {}
 var currentLevel = pickDrop(), nextLevel = pickDrop();
 var heldX = W / 2;
 var aiming = false;
@@ -742,7 +746,7 @@ function endGame(){
   gameOver = true;
   soundOver();
   var isBest = score > best;
-  if (isBest){ best = score; bestEl.textContent = best; }
+  if (isBest){ best = score; bestEl.textContent = best; try { localStorage.setItem("kudamonoBest", String(best)); } catch (e) {} }
   document.getElementById("finalScore").textContent = score;
   document.getElementById("newBest").hidden = !isBest || score === 0;
   document.getElementById("overDetail").textContent =
@@ -1002,6 +1006,14 @@ resize();
 requestAnimationFrame(function(){ resize(); });
 window.addEventListener("orientationchange", function(){ setTimeout(resize, 120); });
 requestAnimationFrame(frame);
+</script>
+<script>
+document.getElementById("best").textContent = best;
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
